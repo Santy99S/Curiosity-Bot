@@ -1,0 +1,26 @@
+# fly.toml app configuration file generated for curiosity-blue-lock-bot on 2026-12-08T18:23:50-05:00
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'curiosity-blue-lock-bot'
+primary_region = 'iad'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'off'
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ['app']
+
+[[vm]]
+  memory = '1gb'
+  cpus = 1
+
+[mounts]
+  source = "data"
+  destination = "/data"
+
+[deploy]
+  region = "iad"
