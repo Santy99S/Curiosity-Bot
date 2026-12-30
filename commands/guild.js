@@ -27,32 +27,31 @@ function saveTeams(data) {
 module.exports = {
     name: 'guild',
 
-    data: new SlashCommandBuilder()
-        .setName('guild')
-        .setDescription('Gestiona equipos en este servidor')
+ data: new SlashCommandBuilder()
+    .setName('guild')
+    .setDescription('Gestiona equipos en este servidor')
 
-        .addSubcommand(subcommand =>
-            subcommand
-                .setName('create')
-                .setDescription('Crea un nuevo equipo')
-                .addStringOption(option =>
-                    option.setName('name')
-                        .setDescription('Nombre del equipo')
-                        .setMinLength(2)
-                        .setMaxLength(30)
-                        .setRequired(true)
-                        .addStringOption(option =>
-                    option.setName('color')
-                        .setDescription('Color del rol (rojo o blanco)')
-                        .setRequired(true)
-                        .addChoices(
-                            { name: '🔴 Rojo', value: 'ff0000' },
-                            { name: '⚪ Blanco', value: 'ffffff' }
-                        )
-                
-                    )
-                )
+    .addSubcommand(subcommand =>
+        subcommand
+            .setName('create')
+            .setDescription('Crea un nuevo equipo')
+            .addStringOption(option =>
+                option.setName('name')
+                    .setDescription('Nombre del equipo')
+                    .setMinLength(2)
+                    .setMaxLength(30)
+                    .setRequired(true)
             )
+            .addStringOption(option =>
+                option.setName('color')
+                    .setDescription('Color del rol (rojo o blanco)')
+                    .setRequired(true)
+                    .addChoices(
+                        { name: '🔴 Rojo', value: 'ff0000' },
+                        { name: '⚪ Blanco', value: 'ffffff' }
+                    )
+            )
+    )
 
         .addSubcommand(subcommand =>
             subcommand
